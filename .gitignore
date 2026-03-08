@@ -1,0 +1,36 @@
+# ── Maven build output ──
+target/
+*.class
+*.jar
+*.war
+
+# ── IDE files ──
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.factorypath
+.eclipse/
+
+# ── Maven wrapper ──
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# ── Logs ──
+*.log
+logs/
+
+# ── OS files ──
+.DS_Store
+Thumbs.db
+
+# ── Spring Boot ──
+HELP.md
+
+# ── Eclipse Annotation Processors ──
+.apt_generated/
+.apt_generated_tests/
+
+# ── Manual Libraries ──
+mysql-connector-j-9.6.0/

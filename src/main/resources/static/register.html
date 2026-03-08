@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ExpenseEase — Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/auth.css"/>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="dots"></div>
+
+<section class="hero">
+  <div class="logo">
+    <div class="logo-mark">💰</div>
+    <span class="logo-name">ExpenseEase</span>
+  </div>
+  <p class="hero-tag">Personal Finance Tracker</p>
+  <h1 class="hero-h1">Start tracking<br/>every rupee<br/><em>today.</em></h1>
+  <p class="hero-p">Create your free account. All registration logic — validation, BCrypt hashing, duplicate checks — lives in Java.</p>
+  <div class="pills">
+    <div class="pill"><div class="pill-icon">🔒</div><div class="pill-text"><strong>BCrypt</strong> — passwords hashed by Java, never stored plain</div></div>
+    <div class="pill"><div class="pill-icon">✅</div><div class="pill-text"><strong>Java Validation</strong> — @Valid annotations on the DTO</div></div>
+    <div class="pill"><div class="pill-icon">🗄️</div><div class="pill-text"><strong>MySQL</strong> — user record saved to users table</div></div>
+  </div>
+</section>
+
+<section class="form-panel">
+  <div class="card">
+
+    <div class="tabs">
+      <a href="/index.html" class="tab">Sign In</a>
+      <a href="/register.html" class="tab on">Register</a>
+    </div>
+
+    <div class="alert" id="alert" style="display:none">
+      <span id="alert-icon"></span>
+      <span id="alert-msg"></span>
+    </div>
+
+    <div class="form-title">Create account</div>
+    <div class="form-sub">Start tracking your expenses — it's free</div>
+
+    <form id="register-form">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <div class="inp-wrap">
+          <span class="inp-icon">👤</span>
+          <input type="text" id="name" name="name"
+                 placeholder="Sarthak Agrawal" autocomplete="name" required/>
+        </div>
+        <div class="field-error" id="name-error"></div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <div class="inp-wrap">
+          <span class="inp-icon">✉️</span>
+          <input type="email" id="email" name="email"
+                 placeholder="you@example.com" autocomplete="email" required/>
+        </div>
+        <div class="field-error" id="email-error"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="inp-wrap">
+          <span class="inp-icon">🔒</span>
+          <input type="password" id="password" name="password"
+                 placeholder="Min 6 characters" autocomplete="new-password" required/>
+        </div>
+        <div class="field-error" id="password-error"></div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <span class="btn-label">Create Account →</span>
+        <span class="btn-spinner" style="display:none">●●●</span>
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account? <a href="/index.html">Sign in here</a>
+    </p>
+  </div>
+</section>
+
+<script src="/js/auth.js"></script>
+</body>
+</html>

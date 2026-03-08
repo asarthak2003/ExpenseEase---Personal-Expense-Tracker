@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ExpenseEase — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/auth.css"/>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="dots"></div>
+
+<!-- LEFT — hero panel -->
+<section class="hero">
+  <div class="logo">
+    <div class="logo-mark">💰</div>
+    <span class="logo-name">ExpenseEase</span>
+  </div>
+  <p class="hero-tag">Personal Finance Tracker</p>
+  <h1 class="hero-h1">Know where<br/>every rupee<br/><em>goes.</em></h1>
+  <p class="hero-p">
+    A secure full-stack expense tracker. All business logic lives in Java —
+    these pages are pure display only.
+  </p>
+  <div class="pills">
+    <div class="pill"><div class="pill-icon">🔐</div><div class="pill-text"><strong>Spring Security</strong> — BCrypt + JWT auth</div></div>
+    <div class="pill"><div class="pill-icon">☕</div><div class="pill-text"><strong>Java Logic</strong> — filtering, sorting, pagination in Java</div></div>
+    <div class="pill"><div class="pill-icon">🗄️</div><div class="pill-text"><strong>MySQL Backed</strong> — all data persists in SQL tables</div></div>
+    <div class="pill"><div class="pill-icon">🌐</div><div class="pill-text"><strong>REST API</strong> — Spring Boot at /api/*</div></div>
+  </div>
+</section>
+
+<!-- RIGHT — form panel (display only) -->
+<section class="form-panel">
+  <div class="card">
+
+    <div class="tabs">
+      <a href="/index.html" class="tab on">Sign In</a>
+      <a href="/register.html" class="tab">Register</a>
+    </div>
+
+    <!-- Alert — shown/hidden by auth.js based on API response -->
+    <div class="alert" id="alert" style="display:none">
+      <span id="alert-icon"></span>
+      <span id="alert-msg"></span>
+    </div>
+
+    <div class="form-title">Welcome back</div>
+    <div class="form-sub">Sign in to your ExpenseEase account</div>
+
+    <!--
+      This form has NO onsubmit logic.
+      auth.js listens for submit, calls /api/auth/login,
+      and only handles the response (show error OR redirect).
+      All validation and auth logic is in Java (AuthController + AuthService).
+    -->
+    <form id="login-form">
+      <div class="field">
+        <label for="email">Email Address</label>
+        <div class="inp-wrap">
+          <span class="inp-icon">✉️</span>
+          <input type="email" id="email" name="email"
+                 placeholder="you@example.com" autocomplete="email" required/>
+        </div>
+        <div class="field-error" id="email-error"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="inp-wrap">
+          <span class="inp-icon">🔒</span>
+          <input type="password" id="password" name="password"
+                 placeholder="Your password" autocomplete="current-password" required/>
+        </div>
+        <div class="field-error" id="password-error"></div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <span class="btn-label">Sign In →</span>
+        <span class="btn-spinner" style="display:none">●●●</span>
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Don't have an account? <a href="/register.html">Create one here</a>
+    </p>
+  </div>
+</section>
+
+<!--
+  auth.js only does:
+  1. Submit form → POST /api/auth/login
+  2. On success: store token → redirect
+  3. On failure: show error message from Java response
+  Zero business logic.
+-->
+<script src="/js/auth.js"></script>
+</body>
+</html>

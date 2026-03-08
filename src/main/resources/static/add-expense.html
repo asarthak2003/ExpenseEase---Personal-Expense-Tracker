@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ExpenseEase — Add Expense</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/dashboard.css"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-lmark">💰</div>
+      <span class="sb-lname">ExpenseEase</span>
+    </div>
+    <p class="sb-section">Navigation</p>
+    <nav class="sb-nav">
+      <a href="/dashboard.html" class="sb-item"><span class="ico">📊</span> Dashboard</a>
+      <a href="/expenses.html"  class="sb-item"><span class="ico">💸</span> All Expenses</a>
+      <a href="/summary.html"   class="sb-item"><span class="ico">📈</span> Summary</a>
+    </nav>
+    <div class="sb-divider"></div>
+    <nav class="sb-nav">
+      <a href="/add-expense.html" class="sb-item active"><span class="ico">➕</span> Add Expense</a>
+    </nav>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-uname" id="user-email">—</div>
+      <div class="sb-uonline"><div class="online-dot"></div><span>Connected</span></div>
+    </div>
+    <button class="logout-btn" id="logout-btn">🚪 &nbsp;Sign Out</button>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="page-title" id="form-title">Add Expense</div>
+      <div class="page-sub">Fill in the details below</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="alert" id="alert" style="display:none">
+      <span id="alert-icon"></span>
+      <span id="alert-msg"></span>
+    </div>
+
+    <div class="form-card">
+      <!--
+        This form has no onsubmit logic.
+        expense-form.js submits to Java:
+          POST /api/expenses          (new)
+          PUT  /api/expenses/{id}     (edit)
+        Java validates (@Valid on ExpenseRequest),
+        saves to MySQL, returns success or error.
+        expense-form.js only shows whatever Java responded.
+      -->
+      <form id="expense-form">
+        <input type="hidden" id="expense-id"/>
+
+        <div class="form-row">
+          <div class="m-field">
+            <label for="title">Title *</label>
+            <input type="text" id="title" placeholder="e.g. Lunch at café"/>
+            <div class="field-error" id="title-error"></div>
+          </div>
+          <div class="m-field">
+            <label for="amount">Amount (₹) *</label>
+            <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01"/>
+            <div class="field-error" id="amount-error"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="m-field">
+            <label for="category">Category *</label>
+            <select id="category">
+              <option value="">Select a category…</option>
+              <option>Food</option><option>Travel</option><option>Shopping</option>
+              <option>Bills</option><option>Entertainment</option>
+              <option>Health</option><option>Education</option><option>Other</option>
+            </select>
+            <div class="field-error" id="category-error"></div>
+          </div>
+          <div class="m-field">
+            <label for="date">Date *</label>
+            <input type="date" id="date"/>
+            <div class="field-error" id="date-error"></div>
+          </div>
+        </div>
+
+        <div class="m-field">
+          <label for="description">Description <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <textarea id="description" placeholder="Any notes about this expense…" rows="3"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <a href="/expenses.html" class="cancel-btn">Cancel</a>
+          <button type="submit" class="save-btn" id="save-btn">
+            <span class="btn-label">Save Expense</span>
+            <span class="btn-spinner" style="display:none">●●●</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/expense-form.js"></script>
+</body>
+</html>
